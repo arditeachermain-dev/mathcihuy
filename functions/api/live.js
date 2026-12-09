@@ -70,7 +70,10 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: 'Akses ditolak (401): Silakan login untuk menyimpan draf.' }, 401);
     }
 
-    const data = await context.request.json();
+    const data = await context.request.json().catch(() => null);
+    if (!data || typeof data !== 'object') {
+      return jsonResponse({ error: 'Format JSON tidak valid.' }, 400);
+    }
     const { nis, mapel, kode_pertemuan, q_idx, chosen } = data;
 
     if (!nis || !kode_pertemuan || q_idx === undefined) {
