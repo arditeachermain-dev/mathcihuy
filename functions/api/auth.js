@@ -62,7 +62,7 @@ export async function onRequestGet(context) {
       user: sanitizeUserResponse(session)
     });
   } catch (err) {
-    return jsonResponse({ authenticated: false, error: err.message }, 500);
+    return jsonResponse({ authenticated: false, error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -630,6 +630,6 @@ export async function onRequestPost(context) {
 
     return jsonResponse({ error: 'Parameter autentikasi tidak valid' }, 400);
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }

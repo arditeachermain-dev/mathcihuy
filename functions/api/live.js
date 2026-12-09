@@ -55,7 +55,7 @@ export async function onRequestGet(context) {
 
     return jsonResponse(results || []);
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -115,7 +115,7 @@ export async function onRequestPost(context) {
 
     return jsonResponse({ success: true, updated_at: now });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -160,6 +160,6 @@ export async function onRequestDelete(context) {
     await context.env.DB.prepare(sql).bind(...params).run();
     return jsonResponse({ success: true, message: 'Draf live answers berhasil dibersihkan.' });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }

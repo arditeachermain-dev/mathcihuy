@@ -16,13 +16,12 @@
 //    permintaan navigasi, sehingga halaman gagal terbuka sama sekali. Karena
 //    itu yang disimpan hanya alamat kanonik ('/' dan '/11'), dan respons yang
 //    ternyata hasil pantulan tidak pernah dipakai untuk navigasi.
-const VERSI = 'mathcihuy-v20261126_security_hardened_v1';
+const VERSI = 'mathcihuy-v20261210_perf_sw_v2';
 
 // Hanya alamat kanonik -- jangan pernah menambahkan yang berakhiran .html.
 const HALAMAN = ['./', './11', './10', './simulasi-akm'];
 const ASET = [
-  './mathcihuy.css', './vendor.js', './app.js', './app-akhir.js', './coop-raid-statistika.js', './pair-practice-integral.js', './strategic-auction.js',
-  './data-xii.js', './data-xi.js', './data-x.js', './data-akm.js',
+  './mathcihuy.css', './vendor.js', './app.js', './app-akhir.js',
   './manifest.json', './icon-192.png', './icon-512.png', './gis_official_logo.png'
 ];
 
@@ -113,9 +112,9 @@ self.addEventListener('fetch', (e) => {
       }
       return res;
     }).catch(async () => {
-      const tersimpan = await caches.match(req);
+      const tersimpan = await caches.match(req, { ignoreSearch: true });
       if (tersimpan) return tersimpan;
-      return null;
+      return Response.error();
     })
   );
 });

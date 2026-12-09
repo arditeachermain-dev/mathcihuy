@@ -1408,7 +1408,7 @@ export async function onRequestGet(context) {
     });
 
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -1517,6 +1517,6 @@ export async function onRequestPost(context) {
 
     return jsonResponse({ error: 'NIS tidak diberikan' }, 400);
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }

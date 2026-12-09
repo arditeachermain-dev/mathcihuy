@@ -65,7 +65,7 @@ export async function onRequestGet(context) {
       known_packages: ALL_KNOWN_PACKAGES
     });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -185,6 +185,6 @@ export async function onRequestPost(context) {
       updated_at: now
     });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }

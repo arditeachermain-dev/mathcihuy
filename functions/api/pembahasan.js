@@ -180,6 +180,6 @@ export async function onRequestGet(context) {
 
     return jsonResponse({ error: 'Peran akun tidak dikenali' }, 403);
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }

@@ -186,7 +186,7 @@ export async function onRequestGet(context) {
 
     return jsonResponse({ error: 'Parameter NIS, all=1, atau export=csv diperlukan' }, 400);
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -300,6 +300,6 @@ export async function onRequestPost(context) {
       }
     });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }

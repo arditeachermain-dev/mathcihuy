@@ -54,6 +54,6 @@ export async function onRequestGet(context) {
 
     return jsonResponse(results || []);
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }

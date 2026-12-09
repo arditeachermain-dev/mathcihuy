@@ -166,7 +166,7 @@ export async function onRequestGet(context) {
 
     return jsonResponse((results || []).map(r => enrichRowResults(r)));
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -389,6 +389,6 @@ export async function onRequestPost(context) {
 
     return jsonResponse({ success: true, nis: targetNis, updated_at: updatedAt });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }

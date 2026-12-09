@@ -80,7 +80,7 @@ export async function onRequestGet(context) {
 
     return jsonResponse([]);
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -375,7 +375,7 @@ export async function onRequestPost(context) {
       solutions: solutions
     });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
 
@@ -430,6 +430,6 @@ export async function onRequestDelete(context) {
       message: 'Nilai dan draf berhasil direset dari database resmi Cloudflare D1'
     });
   } catch (err) {
-    return jsonResponse({ error: err.message }, 500);
+    return jsonResponse({ error: 'Terjadi kesalahan server.' }, 500);
   }
 }
